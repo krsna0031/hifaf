@@ -69,27 +69,16 @@ export function RenaultLogo({ className = "h-5 w-auto" }: { className?: string }
   );
 }
 
-export function NawgatiLogo({ className = "h-4 w-4" }: { className?: string }) {
+export function NawgatiLogo({ className = "h-4 w-auto" }: { className?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <svg
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={className}
-        aria-label="Nawgati"
-      >
-        <rect width="32" height="32" rx="8" fill="#0B5ED7" />
-        <path
-          d="M9 23V9H12.4L19.6 18.2V9H23V23H19.6L12.4 13.8V23H9Z"
-          fill="#FFFFFF"
-        />
-        <circle cx="21.5" cy="8.5" r="2.2" fill="#34D399" />
-      </svg>
-      <span className="text-[11px] font-extrabold tracking-tight text-[#0B4EB3] sm:text-xs">
-        nawgati
-      </span>
-    </span>
+    <Image
+      src="/logos/nawgati.png"
+      alt="Nawgati"
+      width={120}
+      height={26}
+      className={`object-contain ${className}`}
+      priority
+    />
   );
 }
 
@@ -114,11 +103,11 @@ export function OrioleLogo({
 
 export function PartnerBillingBar() {
   return (
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-xl border border-[#D8CCB4]/80 bg-[#F6F1E6]/90 px-3 py-2 text-[11px] text-[#52635C]">
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 rounded-xl border border-[#D8CCB4] bg-[#F6F1E6]/95 px-3 py-2 text-[11px] text-[#52635C]">
       <div className="inline-flex items-center gap-1.5">
         <RenaultLogo className="h-4 w-auto" />
         <span className="font-medium italic">presents</span>
-        <span className="font-extrabold tracking-wide text-[#13352D]">
+        <span className="rounded-md bg-[#13352D] px-2 py-0.5 text-xs font-extrabold tracking-wider text-[#EFE29E] shadow-2xs">
           HiFAF
         </span>
       </div>
@@ -129,7 +118,7 @@ export function PartnerBillingBar() {
 
       <div className="inline-flex items-center gap-1.5">
         <span className="font-medium italic">co-powered by</span>
-        <NawgatiLogo className="h-4 w-4" />
+        <NawgatiLogo className="h-3.5 w-auto sm:h-4" />
       </div>
 
       <span className="text-[#D8CCB4]" aria-hidden="true">
@@ -138,8 +127,8 @@ export function PartnerBillingBar() {
 
       <div className="inline-flex items-center gap-1.5">
         <span className="font-medium italic">in partnership with</span>
-        <span className="inline-flex items-center gap-1 font-bold text-[#C84534]">
-          <OrioleLogo size={18} className="h-[18px] w-[18px]" />
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#C84534]/40 bg-[#C84534]/10 px-2 py-0.5 font-extrabold text-[#B03425] shadow-2xs">
+          <OrioleLogo size={20} className="h-5 w-5" />
           <span>Oriole Entertainment</span>
         </span>
       </div>

@@ -153,19 +153,19 @@ export function FestivalPortal() {
           <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#EAE1CE] pb-3">
             <PartnerBillingBar />
 
-            <div className="shrink-0 rounded-xl border border-[#EAE1CE] bg-white/85 px-2 py-1 shadow-2xs">
-              <OrioleLogo size={42} className="h-9 w-9 sm:h-11 sm:w-11" />
+            <div className="shrink-0 rounded-xl border border-[#C84534]/40 bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-[#C84534]/15">
+              <OrioleLogo size={48} className="h-10 w-10 sm:h-12 sm:w-12" />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <HifafLogo className="h-8 w-auto sm:h-10" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#13352D]/15 bg-[#13352D]/[0.04] px-2.5 py-1.5">
+              <HifafLogo className="h-9 w-auto sm:h-11" />
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#C84534]">
                   {FESTIVAL_INFO.tagline}
                 </p>
-                <h1 className="text-xs font-bold text-[#13352D] sm:text-sm">
+                <h1 className="text-xs font-extrabold text-[#13352D] sm:text-sm">
                   {FESTIVAL_INFO.fullName}
                 </h1>
               </div>
