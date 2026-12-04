@@ -74,11 +74,22 @@ export const FESTIVAL_INFO = {
       phoneHref: "tel:+917838490001",
     },
     {
+      name: "Abhishek",
+      role: "Point of Contact · Day 1 & Day 3",
+      phone: "9041219579",
+      phoneHref: "tel:+919041219579",
+    },
+    {
       name: "Navneet Singh",
-      role: "Festival Contact · Stage & Coordination",
+      role: "Point of Contact · Day 2 & Day 3",
       phone: "7905340710",
       phoneHref: "tel:+917905340710",
     },
+  ],
+  dayPointsOfContact: [
+    { day: "Day 1 · 11 Dec", poc: "Abhishek", phone: "9041219579" },
+    { day: "Day 2 · 12 Dec", poc: "Navneet Singh", phone: "7905340710" },
+    { day: "Day 3 · 13 Dec", poc: "Abhishek & Navneet Singh", phone: "Both" },
   ],
 };
 

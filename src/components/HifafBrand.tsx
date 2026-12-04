@@ -222,7 +222,7 @@ export function SiteFooter() {
             Reach out directly to the HiFAF Programming &amp; Production leads
             at {FESTIVAL_INFO.venue}.
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {FESTIVAL_INFO.contacts.map((contact) => (
               <div
                 key={contact.phone}
@@ -241,6 +241,20 @@ export function SiteFooter() {
                     {contact.phone}
                   </a>
                 </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-3 grid gap-2 border-t border-white/10 pt-3 sm:grid-cols-3">
+            {FESTIVAL_INFO.dayPointsOfContact.map((item) => (
+              <div
+                key={item.day}
+                className="flex items-center justify-between gap-2 rounded-lg bg-white/5 px-3 py-2 text-xs"
+              >
+                <span className="font-bold text-[#A4BC94]">{item.day}</span>
+                <span className="font-semibold text-[#FCF9F2]">
+                  {item.poc}
+                </span>
               </div>
             ))}
           </div>
