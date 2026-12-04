@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HiFAF 2026 · Artist Call Sheet & Live Schedule Web App
 
-## Getting Started
+Official live schedule, call sheet, sound check tracker, and deck portal for the **Himachal International Film & Art Festival (HiFAF)** — **Dec 11–13, 2026** at **Devlok, Baragrahan, Manali**.
 
-First, run the development server:
+## Core Features
+
+1. **Three Live Schedule Sheets (with Day 1 / Day 2 / Day 3 Toggle)**:
+   - **Sheet 1: Artist Line-up** — Genre, act type, act category, stage count, suggested set time, and live `Pending` / `Done` badge.
+   - **Sheet 2: Sound Check Slots** — Morning call times, sound check windows, live requirements & remarks, and live `Pending` / `Done` badge.
+   - **Sheet 3: Music Lineup Schedule** — Evening performance slots, set durations, changeover windows, and live `Pending` / `Done` badge.
+2. **My Call Sheet**: Personalized artist lookup with morning report time, sound check slot, evening stage slot, and live status.
+3. **4 Festival Deck PDFs**: Interactive deck showcase with mobile Safari-friendly full-screen viewing, inline preview, and download for:
+   - *Mountains Sound Lab* (`public/decks/mountains-sound-lab.pdf`)
+   - *Reforge Himalayas* (`public/decks/reforge-himalayas.pdf`)
+   - *Colours of HiFAF* (`public/decks/colours-of-hifaf.pdf`)
+   - *Ride. Shoot. Edit. — Adventure Film* (`public/decks/adventure-film-ride-shoot-edit.pdf`)
+4. **Admin Panel (`/admin`)**: Passcode-protected control console to toggle `Pending` / `Done` across any sheet/day and edit Sound Check remarks. Normal-view users sync automatically.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` for the public festival view and `http://localhost:3000/admin` (default passcode: `hifaf2026`) for the Admin Panel.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub (or deploy directly via `npx vercel`).
+2. In **Vercel Project Settings → Environment Variables**, optionally set:
+   - `ADMIN_PIN` (your custom admin passcode)
+   - `ADMIN_SESSION_SECRET` (random secret string)
+3. **For persistent multi-user live sync across serverless cold starts**:
+   - In the Vercel Dashboard, go to **Storage → Create Database → Upstash Redis (or Vercel KV)** and connect it to the project.
+   - Vercel automatically injects `KV_REST_API_URL` and `KV_REST_API_TOKEN` (also supports `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`), and `/api/status` switches to Redis automatically.
