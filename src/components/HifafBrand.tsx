@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Clock, Music2, Phone, ShieldCheck } from "lucide-react";
 import { FESTIVAL_INFO, TaskStatus } from "@/data/festival-data";
@@ -39,6 +40,110 @@ export function HifafLogo({
         fill={accentColor}
       />
     </svg>
+  );
+}
+
+export function RenaultLogo({ className = "h-5 w-auto" }: { className?: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <svg
+        viewBox="0 0 36 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-label="Renault"
+      >
+        <path
+          d="M18 2L33 22L18 42L13.5 36L24 22L13.5 8L18 2Z"
+          fill="#142621"
+        />
+        <path
+          d="M18 42L3 22L18 2L22.5 8L12 22L22.5 36L18 42Z"
+          fill="#142621"
+        />
+      </svg>
+      <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#142621] sm:text-xs">
+        Renault
+      </span>
+    </span>
+  );
+}
+
+export function NawgatiLogo({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-label="Nawgati"
+      >
+        <rect width="32" height="32" rx="8" fill="#0B5ED7" />
+        <path
+          d="M9 23V9H12.4L19.6 18.2V9H23V23H19.6L12.4 13.8V23H9Z"
+          fill="#FFFFFF"
+        />
+        <circle cx="21.5" cy="8.5" r="2.2" fill="#34D399" />
+      </svg>
+      <span className="text-[11px] font-extrabold tracking-tight text-[#0B4EB3] sm:text-xs">
+        nawgati
+      </span>
+    </span>
+  );
+}
+
+export function OrioleLogo({
+  size = 44,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <Image
+      src="/logos/oriole-entertainment.png"
+      alt="Oriole Entertainment"
+      width={size}
+      height={size}
+      className={`object-contain ${className}`}
+      priority
+    />
+  );
+}
+
+export function PartnerBillingBar() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-xl border border-[#D8CCB4]/80 bg-[#F6F1E6]/90 px-3 py-2 text-[11px] text-[#52635C]">
+      <div className="inline-flex items-center gap-1.5">
+        <RenaultLogo className="h-4 w-auto" />
+        <span className="font-medium italic">presents</span>
+        <span className="font-extrabold tracking-wide text-[#13352D]">
+          HiFAF
+        </span>
+      </div>
+
+      <span className="text-[#D8CCB4]" aria-hidden="true">
+        |
+      </span>
+
+      <div className="inline-flex items-center gap-1.5">
+        <span className="font-medium italic">co-powered by</span>
+        <NawgatiLogo className="h-4 w-4" />
+      </div>
+
+      <span className="text-[#D8CCB4]" aria-hidden="true">
+        |
+      </span>
+
+      <div className="inline-flex items-center gap-1.5">
+        <span className="font-medium italic">in partnership with</span>
+        <span className="inline-flex items-center gap-1 font-bold text-[#C84534]">
+          <OrioleLogo size={18} className="h-[18px] w-[18px]" />
+          <span>Oriole Entertainment</span>
+        </span>
+      </div>
+    </div>
   );
 }
 

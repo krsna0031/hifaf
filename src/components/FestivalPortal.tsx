@@ -22,7 +22,12 @@ import {
 import { useLiveStatus } from "@/hooks/useLiveStatus";
 import { DecksSectionView } from "./DecksSectionView";
 import { FestivalGuideView } from "./FestivalGuideView";
-import { HifafLogo, SiteFooter } from "./HifafBrand";
+import {
+  HifafLogo,
+  OrioleLogo,
+  PartnerBillingBar,
+  SiteFooter,
+} from "./HifafBrand";
 import { MyCallSheetView } from "./MyCallSheetView";
 import { QuickStatsPill, ScheduleSheetsView } from "./ScheduleSheetsView";
 
@@ -143,7 +148,16 @@ export function FestivalPortal() {
     <div className="hifaf-topo-bg flex min-h-dvh flex-col">
       {/* Masthead */}
       <header className="border-b border-[#D8CCB4] bg-[#FCF9F2]/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 sm:py-5">
+        <div className="mx-auto max-w-5xl px-4 py-3.5 sm:px-6 sm:py-4">
+          {/* Top Partner Billing & Top-Right Oriole Logo */}
+          <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#EAE1CE] pb-3">
+            <PartnerBillingBar />
+
+            <div className="shrink-0 rounded-xl border border-[#EAE1CE] bg-white/85 px-2 py-1 shadow-2xs">
+              <OrioleLogo size={42} className="h-9 w-9 sm:h-11 sm:w-11" />
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <HifafLogo className="h-8 w-auto sm:h-10" />
