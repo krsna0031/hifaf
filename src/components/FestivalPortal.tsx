@@ -94,7 +94,11 @@ export function FestivalPortal() {
       } else if (hash === "decks") {
         setActiveTab("decks");
       } else {
-        const matched = ARTISTS_SCHEDULE.find((a) => a.id === hash);
+        const matched = ARTISTS_SCHEDULE.find(
+          (a) =>
+            a.id === hash ||
+            (hash === "day3-mira-misu" && a.id === "day3-sumira-ajasra")
+        );
         if (matched) {
           setSelectedArtistId(matched.id);
           setActiveTab("callsheet");

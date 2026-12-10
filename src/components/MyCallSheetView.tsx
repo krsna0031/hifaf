@@ -17,6 +17,7 @@ import {
   ARTISTS_SCHEDULE,
   DayNumber,
   FESTIVAL_INFO,
+  parseTimeToMinutes,
   SheetKey,
   UPCOMING_SHOWS,
 } from "@/data/festival-data";
@@ -44,9 +45,27 @@ export function MyCallSheetView({
     [selectedArtistId]
   );
 
+  const artistsByDay = useMemo(() => {
+    const grouped: Record<DayNumber, typeof ARTISTS_SCHEDULE> = {
+      1: [],
+      2: [],
+      3: [],
+    };
+    for (const artist of ARTISTS_SCHEDULE) {
+      grouped[artist.day].push(artist);
+    }
+    for (const day of [1, 2, 3] as DayNumber[]) {
+      grouped[day].sort(
+        (a, b) =>
+          parseTimeToMinutes(a.callTime) - parseTimeToMinutes(b.callTime)
+      );
+    }
+    return grouped;
+  }, []);
+
   const matchingArtists = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return ARTISTS_SCHEDULE.slice(0, 6);
+    if (!q) return artistsByDay[1].concat(artistsByDay[2], artistsByDay[3]).slice(0, 6);
     return ARTISTS_SCHEDULE.filter((artist) => {
       const hay = [
         artist.artistName,
@@ -59,7 +78,7 @@ export function MyCallSheetView({
         .toLowerCase();
       return hay.includes(q);
     }).slice(0, 8);
-  }, [query]);
+  }, [artistsByDay, query]);
 
   if (!selectedArtist) {
     return (
@@ -155,7 +174,7 @@ export function MyCallSheetView({
         {/* Quick Tap Directory by Day */}
         <div className="space-y-4">
           {UPCOMING_SHOWS.map((dayInfo) => {
-            const list = ARTISTS_SCHEDULE.filter((a) => a.day === dayInfo.day);
+            const list = artistsByDay[dayInfo.day];
             return (
               <div
                 key={dayInfo.day}

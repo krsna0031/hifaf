@@ -67,7 +67,11 @@ function normalizeState(raw: Partial<StatusStoreState> | null): StatusStoreState
   const mergedArtists: Record<string, ArtistLiveStatus> = { ...base.artists };
   if (raw.artists && typeof raw.artists === "object") {
     for (const artist of ARTISTS_SCHEDULE) {
-      const incoming = raw.artists[artist.id];
+      const incoming =
+        raw.artists[artist.id] ??
+        (artist.id === "day3-sumira-ajasra"
+          ? raw.artists["day3-mira-misu"]
+          : undefined);
       if (incoming && typeof incoming === "object") {
         mergedArtists[artist.id] = {
           lineupStatus:

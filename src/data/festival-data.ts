@@ -303,12 +303,12 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
 
   // DAY 3 — 13TH DECEMBER
   {
-    id: "day3-mira-misu",
+    id: "day3-sumira-ajasra",
     day: 3,
     dateLabel: "13th Dec",
     fullDateLabel: "Dec 13, 2026",
-    artistName: "Mira Misu",
-    aliases: ["Mira"],
+    artistName: "Sumira - Ajasra",
+    aliases: ["Sumira", "Ajasra"],
     onStageCount: 2,
     genre: "R&B, Sufi & Pop",
     actType: "High Energy Set",
@@ -392,6 +392,17 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     changeOverAfter: null,
   },
 ];
+
+export function parseTimeToMinutes(timeStr: string): number {
+  const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return Number.MAX_SAFE_INTEGER;
+  let hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  const period = match[3].toUpperCase();
+  if (period === "PM" && hours !== 12) hours += 12;
+  if (period === "AM" && hours === 12) hours = 0;
+  return hours * 60 + minutes;
+}
 
 export const FESTIVAL_DECKS: DeckDocument[] = [
   {

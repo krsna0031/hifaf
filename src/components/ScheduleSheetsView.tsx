@@ -47,7 +47,7 @@ const SHEET_TABS: {
     label: "Artist Line-up",
     shortLabel: "1 · Line-up",
     description:
-      "Genre, act type, category, stage count, and live check-in / confirmation status.",
+      "Category, stage count, suggested set time, and live check-in / confirmation status.",
     icon: Sparkles,
   },
   {
@@ -113,6 +113,39 @@ export function ScheduleSheetsView({
     };
   }, [sheetArtists, statusState.artists, field]);
 
+  const tabDoneCounts = useMemo(() => {
+    const counts: Record<SheetKey, number> = {
+      lineup: 0,
+      soundcheck: 0,
+      schedule: 0,
+    };
+    for (const artist of sheetArtists) {
+      const live = statusState.artists[artist.id];
+      if (!live) continue;
+      if (live.lineupStatus === "done") counts.lineup += 1;
+      if (live.soundCheckStatus === "done") counts.soundcheck += 1;
+      if (live.musicScheduleStatus === "done") counts.schedule += 1;
+    }
+    return counts;
+  }, [sheetArtists, statusState.artists]);
+
+  const dayArtistsMap = useMemo(() => {
+    const grouped: Record<DayNumber, ArtistScheduleEntry[]> = {
+      1: [],
+      2: [],
+      3: [],
+    };
+    for (const artist of ARTISTS_SCHEDULE) {
+      if (statusFilter !== "all") {
+        const currentStatus =
+          statusState.artists[artist.id]?.[field] ?? "pending";
+        if (currentStatus !== statusFilter) continue;
+      }
+      grouped[artist.day].push(artist);
+    }
+    return grouped;
+  }, [statusFilter, statusState.artists, field]);
+
   const currentTab = SHEET_TABS.find((t) => t.key === activeSheet)!;
 
   return (
@@ -123,10 +156,7 @@ export function ScheduleSheetsView({
           {SHEET_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeSheet === tab.key;
-            const tabField = sheetKeyToField(tab.key);
-            const tabDoneCount = sheetArtists.filter(
-              (a) => statusState.artists[a.id]?.[tabField] === "done"
-            ).length;
+            const tabDoneCount = tabDoneCounts[tab.key];
 
             return (
               <button
@@ -272,13 +302,7 @@ export function ScheduleSheetsView({
       {/* Render Day Sections */}
       <div className="space-y-6">
         {visibleDays.map((dayInfo) => {
-          const dayArtists = ARTISTS_SCHEDULE.filter((a) => {
-            if (a.day !== dayInfo.day) return false;
-            if (statusFilter === "all") return true;
-            const currentStatus =
-              statusState.artists[a.id]?.[field] ?? "pending";
-            return currentStatus === statusFilter;
-          });
+          const dayArtists = dayArtistsMap[dayInfo.day];
 
           return (
             <div
@@ -422,22 +446,6 @@ function MobileArtistCard({
         <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F6F1E6] p-3 text-xs">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-[#52635C]">
-              Genre
-            </p>
-            <p className="mt-0.5 font-semibold text-[#142621]">
-              {artist.genre}
-            </p>
-          </div>
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#52635C]">
-              Act Type
-            </p>
-            <p className="mt-0.5 font-semibold text-[#142621]">
-              {artist.actType}
-            </p>
-          </div>
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#52635C]">
               Category
             </p>
             <div className="mt-1">
@@ -545,8 +553,6 @@ function DesktopLineupTable({
           <th className="px-4 py-3">Artist Name</th>
           <th className="px-3 py-3">Date</th>
           <th className="px-3 py-3 text-center">On Stage</th>
-          <th className="px-3 py-3">Genre</th>
-          <th className="px-3 py-3">Act Type</th>
           <th className="px-3 py-3">Category</th>
           <th className="px-3 py-3">Suggested Set Time</th>
           <th className="px-4 py-3 text-right">Status</th>
@@ -575,12 +581,6 @@ function DesktopLineupTable({
               </td>
               <td className="px-3 py-3 text-center font-mono text-xs font-bold text-[#142621]">
                 {artist.onStageCount}
-              </td>
-              <td className="px-3 py-3 text-xs text-[#142621]">
-                {artist.genre}
-              </td>
-              <td className="px-3 py-3 text-xs text-[#142621]">
-                {artist.actType}
               </td>
               <td className="px-3 py-3">
                 <MusicTagBadge label="Singer" />
