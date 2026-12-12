@@ -435,7 +435,7 @@ function MobileArtistCard({
             <span>·</span>
             <span className="inline-flex items-center gap-1">
               <Users className="h-3 w-3" />
-              On Stage: <strong className="text-[#142621]">{artist.onStageCount}</strong>
+              On Stage: <strong className="text-[#142621]">{artist.onStageCount ?? "—"}</strong>
             </span>
           </div>
         </div>
@@ -521,7 +521,7 @@ function MobileArtistCard({
                 On Stage
               </p>
               <p className="mt-0.5 font-mono font-semibold text-[#142621]">
-                {artist.onStageCount}
+                {artist.onStageCount ?? "—"}
               </p>
             </div>
           </div>
@@ -580,7 +580,7 @@ function DesktopLineupTable({
                 {artist.dateLabel}
               </td>
               <td className="px-3 py-3 text-center font-mono text-xs font-bold text-[#142621]">
-                {artist.onStageCount}
+                {artist.onStageCount ?? "—"}
               </td>
               <td className="px-3 py-3">
                 <MusicTagBadge label="Singer" />
@@ -644,7 +644,7 @@ function DesktopSoundCheckTable({
                 {artist.dateLabel}
               </td>
               <td className="px-3 py-3 text-center font-mono text-xs font-bold text-[#142621]">
-                {artist.onStageCount}
+                {artist.onStageCount ?? "—"}
               </td>
               <td className="px-3 py-3 font-mono text-xs font-bold text-[#C84534]">
                 {artist.callTime}
@@ -708,7 +708,7 @@ function DesktopMusicScheduleTable({
                   {artist.dateLabel}
                 </td>
                 <td className="px-3 py-3 text-center font-mono text-xs font-bold text-[#142621]">
-                  {artist.onStageCount}
+                  {artist.onStageCount ?? "—"}
                 </td>
                 <td className="px-3 py-3">
                   <MusicTagBadge label="Music" />

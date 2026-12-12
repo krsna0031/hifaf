@@ -228,7 +228,7 @@ export function MyCallSheetView({
               <MusicTagBadge label="Singer · Music" />
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-[#F6F1E6]">
                 <Users className="h-3.5 w-3.5 text-[#EFE29E]" />
-                On Stage: {selectedArtist.onStageCount}
+                On Stage: {selectedArtist.onStageCount ?? "TBA"}
               </span>
               <span className="text-xs text-[#DCE4D3]">
                 {selectedArtist.genre} · {selectedArtist.actType}

@@ -11,7 +11,7 @@ export interface ArtistScheduleEntry {
   fullDateLabel: string;
   artistName: string;
   aliases?: string[];
-  onStageCount: number;
+  onStageCount: number | null;
   // Sheet 1: Artist Line-up
   genre: string;
   actType: string;
@@ -108,7 +108,7 @@ export const UPCOMING_SHOWS: DaySummary[] = [
     shortDate: "12th Dec",
     fullDate: "Dec 12, 2026",
     venue: "Devlok, Baragrahan, Manali",
-    totalRuntimeSummary: "Total - 245 min + 55 min (changeover time) = 300 mins",
+    totalRuntimeSummary: "Total - 230 min + 70 min (changeover time) = 300 mins",
   },
   {
     day: 3,
@@ -213,6 +213,24 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
 
   // DAY 2 — 12TH DECEMBER
   {
+    id: "day2-kalra-saab",
+    day: 2,
+    dateLabel: "12th Dec",
+    fullDateLabel: "Dec 12, 2026",
+    artistName: "Kalra Saab",
+    aliases: ["Kalra", "Karan Kalra"],
+    onStageCount: null,
+    genre: "—",
+    actType: "—",
+    suggestedSetTime: "30 mins",
+    callTime: "TBA",
+    soundCheckSlot: "TBA",
+    defaultRemarks: "",
+    setDuration: "30 mins",
+    timeSlot: "5:00 PM - 5:30 PM",
+    changeOverAfter: "5:30 PM - 5:40 PM -- 10 MINS",
+  },
+  {
     id: "day2-tarun",
     day: 2,
     dateLabel: "12th Dec",
@@ -226,8 +244,8 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     soundCheckSlot: "9:40 AM - 9:55 AM -- 15 mins",
     defaultRemarks: "",
     setDuration: "30 mins",
-    timeSlot: "5:00 PM - 5:30 PM",
-    changeOverAfter: "5:30 PM - 5:40 PM -- 10 MINS",
+    timeSlot: "5:40 PM - 6:10 PM",
+    changeOverAfter: "6:10 PM - 6:25 PM -- 15 MINS",
   },
   {
     id: "day2-divyam-khwaab",
@@ -235,7 +253,7 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     dateLabel: "12th Dec",
     fullDateLabel: "Dec 12, 2026",
     artistName: "Divyam - Khwaab",
-    aliases: ["Divyam", "Khwaab"],
+    aliases: ["Divyam", "Khwaab", "Divyam & Khwaab"],
     onStageCount: 4,
     genre: "Indie pop/ Ghazal",
     actType: "Intimate Set",
@@ -243,9 +261,9 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     callTime: "9:00 AM",
     soundCheckSlot: "9:15 AM - 9:35 AM -- 20 mins",
     defaultRemarks: "",
-    setDuration: "40 mins",
-    timeSlot: "5:40 PM - 6:20 PM",
-    changeOverAfter: "6:20 PM - 6:35 PM -- 15 MINS",
+    setDuration: "35 mins",
+    timeSlot: "6:25 PM - 7:00 PM",
+    changeOverAfter: "7:00 PM - 7:15 PM -- 15 MINS",
   },
   {
     id: "day2-uniyal",
@@ -260,9 +278,9 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     callTime: "8:20 AM",
     soundCheckSlot: "8:35 AM - 9:05 AM -- 30 mins",
     defaultRemarks: "",
-    setDuration: "35 mins",
-    timeSlot: "6:35 PM - 7:10 PM",
-    changeOverAfter: "7:10 PM - 7:25 PM -- 15 MINS",
+    setDuration: "30 mins",
+    timeSlot: "7:15 PM - 7:45 PM",
+    changeOverAfter: "7:45 PM - 8:00 PM -- 15 MINS",
   },
   {
     id: "day2-taba-chake",
@@ -278,9 +296,9 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     callTime: "7:40 AM",
     soundCheckSlot: "7:55 AM - 8:25 AM -- 30 mins",
     defaultRemarks: "",
-    setDuration: "50 mins",
-    timeSlot: "7:20 PM - 8:15 PM",
-    changeOverAfter: "8:15 PM - 8:30 PM -- 15 MINS",
+    setDuration: "40 mins",
+    timeSlot: "8:00 PM - 8:40 PM",
+    changeOverAfter: "8:40 PM - 8:55 PM -- 15 MINS",
   },
   {
     id: "day2-rabbi-shergil",
@@ -296,8 +314,8 @@ export const ARTISTS_SCHEDULE: ArtistScheduleEntry[] = [
     callTime: "6:50 AM",
     soundCheckSlot: "7:00 AM - 7:45 AM -- 45 mins",
     defaultRemarks: "",
-    setDuration: "90 mins",
-    timeSlot: "8:30 PM - 10:00 PM",
+    setDuration: "65 mins",
+    timeSlot: "8:55 PM - 10:00 PM",
     changeOverAfter: null,
   },
 
